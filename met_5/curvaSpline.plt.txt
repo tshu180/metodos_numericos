@@ -1,0 +1,57 @@
+# ------------------------------------------------------------
+# Script Gnuplot: Splines Cúbicas 
+# ------------------------------------------------------------
+
+set terminal wxt size 800,600 enhanced font "Arial,12"  # terminal interactiva
+set grid
+set xlabel "X"
+set ylabel "Y"
+set title "Splines cubicas"
+
+# Ejes en X=0 y Y=0
+set xzeroaxis lw 2 lc rgb "black"
+set yzeroaxis lw 2 lc rgb "black"
+
+# NODOS (modifica según tus datos)
+x0 = 0.0; y0 = 2.0
+x1 = 1.5; y1 = 4.5
+x2 = 3.0; y2 = 3.0
+x3 = 4.2; y3 = 5.5
+x4 = 5.5; y4 = 4.0
+x5 = 6.8; y5 = 6.2
+
+# COEFICIENTES POR TRAMO (calculados con tu C)
+# Tramo 0: [x0, x1]
+a0 = 2.000000; b0 = 2.712038; c0 = 0.000000; d0 = -0.464609
+# Tramo 1: [x1, x2]
+a1 = -3.408339; b1 = 13.528717; c1 = -7.211119; d1 = 1.137862
+# Tramo 2: [x2, x3]
+a2 = 74.873165; b2 = -64.752787; c2 = 18.882715; d2 = -1.761453
+# Tramo 3: [x3, x4]
+a3 = -165.460256; b3 = 106.913942; c3 = -21.990315; d3 = 1.482438
+# Tramo 4: [x4, x5]
+a4 = 186.547401; b4 = -85.090235; c4 = 12.919535; d4 = -0.633311
+
+# FUNCIONES SPLINE POR TRAMO
+S0(x) = a0 + b0*x + c0*x**2 + d0*x**3
+S1(x) = a1 + b1*x + c1*x**2 + d1*x**3
+S2(x) = a2 + b2*x + c2*x**2 + d2*x**3
+S3(x) = a3 + b3*x + c3*x**2 + d3*x**3
+S4(x) = a4 + b4*x + c4*x**2 + d4*x**3
+
+# PUNTOS DE DATOS
+plot "-" using 1:2 with points pt 7 ps 1.5 lc rgb "red" title "Datos", \
+     S0(x) with lines lw 2 lc rgb "blue" title "S0(x)", \
+     S1(x) with lines lw 2 lc rgb "green" title "S1(x)", \
+     S2(x) with lines lw 2 lc rgb "orange" title "S2(x)", \
+     S3(x) with lines lw 2 lc rgb "purple" title "S3(x)", \
+     S4(x) with lines lw 2 lc rgb "brown" title "S4(x)"
+
+# Datos para los puntos (tmb se modifican)
+0.0 2.0
+1.5 4.5
+3.0 3.0
+4.2 5.5
+5.5 4.0
+6.8 6.2
+e

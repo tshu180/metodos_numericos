@@ -1,0 +1,17 @@
+set title "Interpolacion Lagrange"
+set xlabel "x"
+set ylabel "y"
+set grid
+
+# Definir la funcion real
+f(x) = 4*x**3 - 3*x**2 + 2
+
+plot \
+    "-" using 1:2 with points pointtype 7 lc rgb "red" title "Datos", \
+    f(x) with lines lw 2 lc rgb "blue" title "Funcion real"
+
+# Puntos de la tabla (x y), terminan con 'e'
+0 2
+1 3
+2 22
+e

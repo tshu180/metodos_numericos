@@ -1,0 +1,18 @@
+set title "Regresion Lineal test1"
+set xlabel "x"
+set ylabel "y"
+set grid
+
+# Definir la recta de regresión
+f(x) = 2.172316+69.774011*x
+
+plot \
+    "-" using 1:2 with points pointtype 7 lc rgb "red" title "Datos", \
+    f(x) with lines lw 2 lc rgb "blue" title "Recta de regresion"
+
+# Puntos de la tabla (x y), terminan con 'e'
+0.46 34.5
+0.95 69.0
+1.48 103.5
+1.93 138.0
+e
